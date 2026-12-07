@@ -202,7 +202,7 @@ function ProductPage() {
                     i === active ? "border-gold" : "border-border hover:border-ink/40"
                   }`}
                 >
-                  <img src={url} alt="" className="h-full w-full object-cover" />
+                  <img src={url} alt="" loading="lazy" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>

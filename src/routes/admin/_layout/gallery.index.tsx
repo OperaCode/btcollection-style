@@ -49,7 +49,7 @@ function AdminGalleryPage() {
               <article key={project.id} className="overflow-hidden rounded-sm border border-border bg-card">
                 <div className="aspect-[4/3] bg-muted">
                   {project.images[0] && (
-                    <img src={project.images[0].image_url} alt="" className="h-full w-full object-cover" />
+                    <img src={project.images[0].image_url} alt="" loading="lazy" className="h-full w-full object-cover" />
                   )}
                 </div>
                 <div className="p-4">

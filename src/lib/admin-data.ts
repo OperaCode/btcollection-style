@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import { sendCustomRequestQuote, sendCustomRequestStatusUpdate } from "@/lib/custom-request-email";
+import { compressImage, IMMUTABLE_CACHE_CONTROL } from "@/lib/image-compress";
 
 export type AdminProduct = Tables<"products">;
 export type AdminOrder = Tables<"orders">;
@@ -37,11 +38,17 @@ export async function uploadProductImage(file: File) {
     throw new Error("Image must be smaller than 8MB.");
   }
 
-  const ext = extension || "jpg";
+  const compressed = await compressImage(file);
+  const isCompressed = compressed !== file;
+  const ext = isCompressed ? "webp" : extension || "jpg";
   const path = `${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage
     .from("product-images")
-    .upload(path, file, { contentType: type, upsert: false });
+    .upload(path, compressed, {
+      contentType: isCompressed ? compressed.type : type,
+      upsert: false,
+      cacheControl: IMMUTABLE_CACHE_CONTROL,
+    });
 
   if (error) throw new Error(error.message || "Product image upload failed.");
 

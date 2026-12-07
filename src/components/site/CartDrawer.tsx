@@ -66,7 +66,7 @@ export function CartDrawer() {
             <ul className="flex-1 divide-y divide-border overflow-y-auto px-6">
               {items.map((it) => (
                 <li key={`${it.id}-${JSON.stringify(it.customization ?? {})}`} className="flex gap-4 py-5">
-                  <img src={it.img} alt="" className="h-24 w-20 shrink-0 rounded-sm object-cover" />
+                  <img src={it.img} alt="" loading="lazy" className="h-24 w-20 shrink-0 rounded-sm object-cover" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
