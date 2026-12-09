@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
+import { compressImage, IMMUTABLE_CACHE_CONTROL } from "@/lib/image-compress";
 
 export type GalleryProject = Tables<"gallery_projects"> & {
   images: Tables<"gallery_images">[];
@@ -84,11 +85,12 @@ export async function uploadGalleryImage(file: File) {
   const allowed = ["image/jpeg", "image/png", "image/webp"];
   if (!allowed.includes(file.type)) throw new Error("Use a JPG, PNG, or WEBP image.");
   if (file.size > 12 * 1024 * 1024) throw new Error("Images must be smaller than 12MB.");
-  const ext = file.name.split(".").pop() || "jpg";
+  const compressed = await compressImage(file);
+  const ext = compressed !== file ? "webp" : file.name.split(".").pop() || "jpg";
   const path = `${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage
     .from("gallery-images")
-    .upload(path, file, { contentType: file.type });
+    .upload(path, compressed, { contentType: compressed.type, cacheControl: IMMUTABLE_CACHE_CONTROL });
   if (error) throw error;
   const { data } = supabase.storage.from("gallery-images").getPublicUrl(path);
   return data.publicUrl;

@@ -43,7 +43,9 @@ export async function handleMetaCatalogRequest(request: Request): Promise<Respon
         "g:price",
         `${Number(p.base_price).toFixed(2)} USD`,
       )}${tag("g:link", `${origin}/product/${p.slug}`)}${tag("g:image_link", image)}${extraImages
-        .slice(0, 20)
+        // Meta re-downloads every listed image on each feed fetch; keep it
+        // small so the crawler doesn't burn Supabase Storage egress.
+        .slice(0, 4)
         .map((url) => tag("g:additional_image_link", url))
         .join("")}${tag("g:brand", BRAND)}${tag("g:product_type", p.category)}
     </item>`;

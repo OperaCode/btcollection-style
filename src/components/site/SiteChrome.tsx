@@ -274,7 +274,7 @@ export function Header() {
               onClick={() => setSearchOpen(false)}
               className="flex items-center gap-4 rounded-sm p-2 transition hover:bg-cream"
             >
-              <img src={p.images[0]} alt="" className="h-16 w-14 rounded-sm object-cover" />
+              <img src={p.images[0]} alt="" loading="lazy" className="h-16 w-14 rounded-sm object-cover" />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-display text-lg text-ink">{p.name}</div>
                 <div className="mt-0.5 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
